@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把额度桥打包进各家插件：复制根目录的 quota_bridge.py、weiming_bridge/、PROTOCOL.md、LICENSE
+"""把额度桥打包进各家插件：复制根目录的 quota_bridge.py、weiming_bridge/、PROTOCOL*.md、LICENSE
 到各外壳的 bridge/（Herdr 桌面 App 的 mod 是 weiming/.bridge/，隐藏文件夹不触发热加载），
 并写 BUNDLE.json（版本、文件数、内容摘要、打包时间）。内容没变就不动，免得每次打包都产生改动。
 
@@ -35,6 +35,7 @@ SKIP_SUFFIX = {".pyc", ".pyo"}
 
 def source_files() -> list[tuple[Path, str]]:
     files = [(TOOLS / "quota_bridge.py", "quota_bridge.py"), (TOOLS / "PROTOCOL.md", "PROTOCOL.md"),
+             (TOOLS / "PROTOCOL.zh-CN.md", "PROTOCOL.zh-CN.md"),
              (TOOLS / "LICENSE", "LICENSE")]
     root = TOOLS / "weiming_bridge"
     for path in sorted(root.rglob("*"), key=lambda p: p.relative_to(root).as_posix()):

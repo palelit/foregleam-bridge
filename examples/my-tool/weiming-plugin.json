@@ -1,0 +1,10 @@
+{
+  "protocol": 1,
+  "id": "my-tool",
+  "name": "My Tool",
+  "version": "0.1.0",
+  "command": ["python", "main.py"],
+  "interval": 60,
+  "provides": ["usage", "quota"],
+  "tools": [{"id": "my-tool", "name": "My Tool", "short": "My Tool", "color": "#3E9BE8"}]
+}

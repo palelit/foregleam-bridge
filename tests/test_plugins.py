@@ -46,11 +46,12 @@ class Lines(unittest.TestCase):
         base = {"type": "quota", "id": "x.5h", "tool": "x", "label": "5 小时", "readAt": "2026-12-17T13:04:00+08:00"}
         w = protocol.normalize({**base, "kind": "window", "usedPercent": 140, "resetAt": 1797500000, "account": "a@b.c"})[1]
         self.assertEqual(w["usedPercent"], 100)
-        self.assertNotIn("account", w)
+        self.assertNotIn("a@b.c", json.dumps(w))  # 账号只留摘要
         b = protocol.normalize({**base, "kind": "balance", "balance": {"amount": 23.5, "currency": "CNY", "total": 50}})[1]
         self.assertEqual(b["balance"], {"amount": 23.5, "currency": "CNY", "total": 50})
         c = protocol.normalize({**base, "kind": "count", "count": {"used": 30, "limit": 100}, "estimated": True})[1]
         self.assertEqual((c["count"], c["estimated"]), ({"used": 30, "limit": 100}, True))
+        self.assertIsNone(protocol.normalize({**base, "kind": "count", "count": {"used": 30}}))  # App 读不了没有 limit 的
         self.assertIsNone(protocol.normalize({**base, "kind": "window"}))
         self.assertIsNone(protocol.normalize({**base, "kind": "other", "usedPercent": 1}))
         self.assertIsNone(protocol.normalize({**base, "kind": "window", "usedPercent": 1, "readAt": None}))

@@ -24,17 +24,27 @@ python -m pip install cryptography qrcode
 | Paseo | `paseo plugin add git:palelit/foregleam-bridge:hosts/paseo` |
 | herdr（终端） | `herdr plugin install palelit/foregleam-bridge/hosts/herdr` |
 | Herdr 桌面 App | 下载这个仓库，运行 `python hosts/herdr-app/install.py` |
-| 都不用 | 下载这个仓库，运行 `python quota_bridge.py --setup-webdav` |
+| 其他（T3 Code、Cursor、VS Code、只用终端…） | 单独运行额度桥，见[接入指南](docs/integration.zh-CN.md#我用的编辑器没有微明插件) |
 
 ## 数据去哪里
 
 - **只到你自己手里。** 汇总传到你自己的网盘（Koofr、坚果云或任何 WebDAV），或者在同一 Wi-Fi 下直接传给手机。微明没有服务器。
 - **加密。** 上传前用 AES-256-GCM 加密。密钥只在配对二维码和本机的 `~/.weiming-bridge.json` 里。这个文件还存着网盘的应用密码，不要发给别人。
-- **传什么：** 额度百分比、重置时间、套餐名、按天汇总的 token 数和估算费用（当天还按小时）、模型名。不传提示词、对话内容、文件路径、账号和邮箱。全部字段见 [PROTOCOL.md](PROTOCOL.md)。
+- **传什么：** 额度百分比、重置时间、套餐名、按天汇总的 token 数和估算费用（当天还按小时）、模型名，以及你给账号起的短名。不传提示词、对话内容、文件路径、账号 ID 和邮箱。全部字段见 [PROTOCOL.zh-CN.md](PROTOCOL.zh-CN.md)。
 - **不做统计，没有遥测。**
 - **Gemini 套餐名：** 额度数据里没有套餐名时，额度桥每天在后台运行一次你自己装的 `agy` 来读取。不发提示词、不消耗额度；`agy` 会像平时一样连接 Google。不想用，就在 `~/.weiming-bridge.json` 里加 `"disabledPlugins": ["agy-plan"]`。
 
 费用按公开的 API 价格估算，不是你的账单。
+
+## 多个账号
+
+来源能区分账号时，不同账号的额度分开显示；用量合并统计。添加目录和给账号起名见[多个账号](docs/integration.zh-CN.md#多个账号)。
+
+## 接入自己的工具或编辑器
+
+- [接入指南](docs/integration.zh-CN.md)：开机自动运行、给编辑器写插件、把自己工具的用量和额度交给额度桥
+- [PROTOCOL.zh-CN.md](PROTOCOL.zh-CN.md)：完整的数据格式和命令行说明
+- [`examples/my-tool`](examples/my-tool)：能直接运行的小插件
 
 ## 仓库结构
 
@@ -43,7 +53,7 @@ python -m pip install cryptography qrcode
 | `quota_bridge.py`、`weiming_bridge/` | 额度桥本体 |
 | `hosts/` | 每个工具一个薄插件 |
 | `hosts/*/bridge/`、`hosts/herdr-app/weiming/.bridge/` | 自动生成的额度桥副本，不要直接改 |
-| `PROTOCOL.md` | 数据格式，以及怎样接入自己的数据来源 |
+| `docs/`、`PROTOCOL.zh-CN.md`、`examples/` | 接入指南、数据格式、示例插件 |
 
 Orca 要求插件放在仓库根目录，所以 Orca 插件单独一个仓库，由 `scripts/export_orca.py` 从 `hosts/orca/` 生成。
 
