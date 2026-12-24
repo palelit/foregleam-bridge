@@ -1,0 +1,11 @@
+# 依赖和缓存
+node_modules/
+__pycache__/
+*.pyc
+.orca/
+# Orca 插件里的额度桥副本：Orca 要求插件在仓库根目录，单独发到另一个仓库（scripts/export_orca.py 生成）。
+# 其余三家（hosts/herdr/bridge、hosts/paseo/bridge、hosts/herdr-app/weiming/.bridge）从子文件夹安装，副本要提交。
+hosts/orca/bridge/
+# Herdr App 运行 check 时自动写进来的类型文件
+hosts/herdr-app/weiming/*.d.ts
+hosts/herdr-app/weiming/jsconfig.json

@@ -1,0 +1,19 @@
+{
+  "id": "weiming",
+  "name": "Foregleam 微明 quota bridge",
+  "description": "Syncs local AI coding usage and quotas to the Foregleam iPhone app over your own WebDAV drive or LAN, encrypted",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.21.6"
+  },
+  "translations": {
+    "zh": {
+      "name": "微明额度桥",
+      "description": "把本机 AI 编程用量和额度加密同步到微明 iPhone App（走你自己的网盘或局域网）"
+    },
+    "zh-CN": {
+      "name": "微明额度桥",
+      "description": "把本机 AI 编程用量和额度加密同步到微明 iPhone App（走你自己的网盘或局域网）"
+    }
+  }
+}

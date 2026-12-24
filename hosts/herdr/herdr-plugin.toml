@@ -1,0 +1,131 @@
+id = "weiming"
+name = "Foregleam 微明"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Syncs AI coding usage and quotas, encrypted, to the Foregleam iPhone app through your own WebDAV drive or the same Wi-Fi"
+platforms = ["linux", "macos", "windows"]
+
+# 清单只能写一种语言：品牌名中英并列，其余用英文。面板和通知里的文字按界面语言（用户选的 > 系统语言）显示。
+#
+# 跨平台：Windows 上的 Python 叫 python，macOS / Linux 上通常只有 python3。herdr 不经过 shell 运行命令、
+# 同一个 id 也不能出现两次，所以每一项写两份：Windows 用原来的 id，macOS / Linux 的 id 加 -posix。
+# 用户只会看到自己平台的那一份。快捷键：Windows 绑 weiming.panel，macOS / Linux 绑 weiming.panel-posix。
+
+# herdr 启动时：额度桥没在跑就拉起来（点过「停止」则不拉）；已经在跑、版本更新时什么都不做
+[[startup]]
+command = ["python", "weiming_herdr.py", "startup"]
+platforms = ["windows"]
+
+[[startup]]
+command = ["python3", "weiming_herdr.py", "startup"]
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "panel"
+title = "Foregleam 微明: Status & pairing"
+description = "Sync status, data sources, pairing codes, cloud drive setup, other accounts' folders, language"
+contexts = ["global"]
+command = ["python", "weiming_herdr.py", "open-panel"]
+platforms = ["windows"]
+
+[[actions]]
+id = "panel-posix"
+title = "Foregleam 微明: Status & pairing"
+description = "Sync status, data sources, pairing codes, cloud drive setup, other accounts' folders, language"
+contexts = ["global"]
+command = ["python3", "weiming_herdr.py", "open-panel"]
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "sync"
+title = "Foregleam 微明: Sync now"
+description = "Read usage and upload to the cloud drive now"
+contexts = ["global"]
+command = ["python", "weiming_herdr.py", "sync"]
+platforms = ["windows"]
+
+[[actions]]
+id = "sync-posix"
+title = "Foregleam 微明: Sync now"
+description = "Read usage and upload to the cloud drive now"
+contexts = ["global"]
+command = ["python3", "weiming_herdr.py", "sync"]
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "start"
+title = "Foregleam 微明: Start the bridge"
+contexts = ["global"]
+command = ["python", "weiming_herdr.py", "start"]
+platforms = ["windows"]
+
+[[actions]]
+id = "start-posix"
+title = "Foregleam 微明: Start the bridge"
+contexts = ["global"]
+command = ["python3", "weiming_herdr.py", "start"]
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "stop"
+title = "Foregleam 微明: Stop the bridge"
+description = "herdr won't start it again until you choose Start"
+contexts = ["global"]
+command = ["python", "weiming_herdr.py", "stop"]
+platforms = ["windows"]
+
+[[actions]]
+id = "stop-posix"
+title = "Foregleam 微明: Stop the bridge"
+description = "herdr won't start it again until you choose Start"
+contexts = ["global"]
+command = ["python3", "weiming_herdr.py", "stop"]
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "install-bar"
+title = "Foregleam 微明: Show status in the tab bar"
+description = "Adds an entry to tab_bar_right in herdr's config.toml (backed up first); it also keeps the bridge running every 30 seconds"
+contexts = ["global"]
+command = ["python", "weiming_herdr.py", "install-bar"]
+platforms = ["windows"]
+
+[[actions]]
+id = "install-bar-posix"
+title = "Foregleam 微明: Show status in the tab bar"
+description = "Adds an entry to tab_bar_right in herdr's config.toml (backed up first); it also keeps the bridge running every 30 seconds"
+contexts = ["global"]
+command = ["python3", "weiming_herdr.py", "install-bar"]
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "remove-bar"
+title = "Foregleam 微明: Remove status from the tab bar"
+contexts = ["global"]
+command = ["python", "weiming_herdr.py", "remove-bar"]
+platforms = ["windows"]
+
+[[actions]]
+id = "remove-bar-posix"
+title = "Foregleam 微明: Remove status from the tab bar"
+contexts = ["global"]
+command = ["python3", "weiming_herdr.py", "remove-bar"]
+platforms = ["linux", "macos"]
+
+[[panes]]
+id = "panel"
+title = "Foregleam 微明"
+placement = "popup"
+width = 100
+height = 40
+command = ["python", "weiming_herdr.py", "panel"]
+platforms = ["windows"]
+
+[[panes]]
+id = "panel-posix"
+title = "Foregleam 微明"
+placement = "popup"
+width = 100
+height = 40
+command = ["python3", "weiming_herdr.py", "panel"]
+platforms = ["linux", "macos"]

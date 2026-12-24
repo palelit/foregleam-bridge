@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Foregleam 微明",
+  "overlay": { "kind": "dialog", "width": 660, "height": 0.86 },
+  "palette": [
+    { "title": "Foregleam 微明: Status & pairing", "command": "mod.open", "args": { "name": "weiming" }, "words": "weiming 微明 quota 额度 bridge 额度桥 sync 同步 pair 配对 qr 二维码 webdav cloud 网盘 koofr 坚果云 status 状态" }
+  ]
+}

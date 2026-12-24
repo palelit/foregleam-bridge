@@ -1,0 +1,1441 @@
+{
+ "v": 2,
+ "generatedAt": "2026-01-31T18:00:00+00:00",
+ "bridge": {
+  "version": "2.0.0"
+ },
+ "tz": "UTC",
+ "tools": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "short": "Claude",
+   "color": "#E07A4F"
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "short": "Codex",
+   "color": "#3B8F6E"
+  },
+  {
+   "id": "antigravity",
+   "name": "Gemini",
+   "short": "Gemini",
+   "color": "#4C8BF5"
+  }
+ ],
+ "providers": [
+  {
+   "id": "openai",
+   "name": "OpenAI"
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic"
+  },
+  {
+   "id": "google",
+   "name": "Google"
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek"
+  }
+ ],
+ "models": [
+  {
+   "id": "gpt-6.2-sol",
+   "raw": [
+    "gpt-6.2-sol"
+   ],
+   "provider": "openai",
+   "name": "GPT-6.2 Sol",
+   "short": "GPT-6.2 Sol",
+   "tiny": "G6.2S",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "claude-opus-5-5",
+   "raw": [
+    "claude-opus-5-5"
+   ],
+   "provider": "anthropic",
+   "name": "Opus 5.5",
+   "short": "Opus 5.5",
+   "tiny": "O5.5",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "gpt-6.2-astra",
+   "raw": [
+    "gpt-6.2-astra"
+   ],
+   "provider": "openai",
+   "name": "GPT-6.2 Astra",
+   "short": "GPT6.2 Astra",
+   "tiny": "G6.2A",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "gemini-4-neon",
+   "raw": [
+    "gemini-4-neon"
+   ],
+   "provider": "google",
+   "name": "Gemini 4 Neon",
+   "short": "Gem4 Neon",
+   "tiny": "Gm4N",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "raw": [
+    "claude-sonnet-5-5"
+   ],
+   "provider": "anthropic",
+   "name": "Sonnet 5.5",
+   "short": "Sonnet 5.5",
+   "tiny": "S5.5",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "gpt-6.3-astra",
+   "raw": [
+    "gpt-6.3-astra"
+   ],
+   "provider": "openai",
+   "name": "GPT-6.3 Astra",
+   "short": "GPT6.3 Astra",
+   "tiny": "G6.3A",
+   "local": false,
+   "priced": false
+  },
+  {
+   "id": "claude-fable-5-2",
+   "raw": [
+    "claude-fable-5-2"
+   ],
+   "provider": "anthropic",
+   "name": "Fable 5.2",
+   "short": "Fable 5.2",
+   "tiny": "F5.2",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "gemini-4-carbon",
+   "raw": [
+    "gemini-4-carbon"
+   ],
+   "provider": "google",
+   "name": "Gemini 4 Carbon",
+   "short": "Gem4 Carbon",
+   "tiny": "Gm4C",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "claude-opus-4-8",
+   "raw": [
+    "claude-opus-4-8"
+   ],
+   "provider": "anthropic",
+   "name": "Opus 4.8",
+   "short": "Opus 4.8",
+   "tiny": "O4.8",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "raw": [
+    "claude-haiku-5-5"
+   ],
+   "provider": "anthropic",
+   "name": "Haiku 5.5",
+   "short": "Haiku 5.5",
+   "tiny": "H5.5",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "gpt-6-astra",
+   "raw": [
+    "gpt-6-astra"
+   ],
+   "provider": "openai",
+   "name": "GPT-6 Astra",
+   "short": "GPT-6 Astra",
+   "tiny": "G6A",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "my-local-model",
+   "raw": [
+    "my-local-model"
+   ],
+   "provider": "deepseek",
+   "name": "My Local Model",
+   "short": "Local Model",
+   "tiny": "Local",
+   "local": false,
+   "priced": false
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "raw": [
+    "gemini-4-hydrogen"
+   ],
+   "provider": "google",
+   "name": "Gemini 4 Hydrogen",
+   "short": "Gem4 Hydroge",
+   "tiny": "Gm4H",
+   "local": false,
+   "priced": true
+  },
+  {
+   "id": "gemini-3.8-flash",
+   "raw": [
+    "gemini-3.8-flash"
+   ],
+   "provider": "google",
+   "name": "Gemini 3.8 Flash",
+   "short": "Gem3.8 Flash",
+   "tiny": "Gm3.8F",
+   "local": false,
+   "priced": true
+  }
+ ],
+ "quotas": [
+  {
+   "id": "claude-code.5h",
+   "tool": "claude-code",
+   "provider": "anthropic",
+   "label": "5 小时",
+   "kind": "window",
+   "usedPercent": 35.0,
+   "resetAt": "2026-01-31T21:00:00+00:00",
+   "windowSeconds": 18000,
+   "plan": "Pro",
+   "readAt": "2026-01-31T17:58:00+00:00",
+   "source": "herdr-usage"
+  },
+  {
+   "id": "claude-code.fable-week",
+   "tool": "claude-code",
+   "provider": "anthropic",
+   "label": "Fable 本周",
+   "kind": "window",
+   "usedPercent": 10.0,
+   "resetAt": "2026-02-03T12:00:00+00:00",
+   "windowSeconds": 604800,
+   "plan": "Pro",
+   "readAt": "2026-01-31T17:58:00+00:00",
+   "source": "herdr-usage"
+  },
+  {
+   "id": "claude-code.week",
+   "tool": "claude-code",
+   "provider": "anthropic",
+   "label": "本周",
+   "kind": "window",
+   "usedPercent": 40.0,
+   "resetAt": "2026-02-03T12:00:00+00:00",
+   "windowSeconds": 604800,
+   "plan": "Pro",
+   "readAt": "2026-01-31T17:58:00+00:00",
+   "source": "herdr-usage"
+  },
+  {
+   "id": "codex.week",
+   "tool": "codex",
+   "provider": "openai",
+   "label": "本周",
+   "kind": "window",
+   "usedPercent": 55.0,
+   "resetAt": "2026-02-03T12:00:00+00:00",
+   "windowSeconds": 604800,
+   "plan": "Pro",
+   "readAt": "2026-01-31T17:58:00+00:00",
+   "source": "herdr-usage"
+  },
+  {
+   "id": "antigravity.5h",
+   "tool": "antigravity",
+   "provider": "google",
+   "label": "5 小时",
+   "kind": "window",
+   "usedPercent": 20.0,
+   "windowSeconds": 18000,
+   "readAt": "2026-01-31T17:58:00+00:00",
+   "source": "herdr-usage",
+   "resetAt": "2026-01-31T21:00:00+00:00",
+   "plan": "Pro"
+  },
+  {
+   "id": "antigravity.week",
+   "tool": "antigravity",
+   "provider": "google",
+   "label": "本周",
+   "kind": "window",
+   "usedPercent": 15.0,
+   "resetAt": "2026-02-03T12:00:00+00:00",
+   "windowSeconds": 604800,
+   "readAt": "2026-01-31T17:58:00+00:00",
+   "source": "herdr-usage",
+   "plan": "Pro"
+  }
+ ],
+ "usage": {
+  "pricingVersion": "2026-01-31",
+  "days": [
+   {
+    "d": "2025-12-28",
+    "rows": []
+   },
+   {
+    "d": "2025-12-29",
+    "rows": [
+     {
+      "t": 0,
+      "m": 1,
+      "in": 28209,
+      "out": 8985,
+      "cr": 7989646,
+      "cw": 378057,
+      "n": 0,
+      "cost": 2.6893,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2025-12-30",
+    "rows": [
+     {
+      "t": 0,
+      "m": 1,
+      "in": 5186,
+      "out": 50316,
+      "cr": 1588283,
+      "cw": 120618,
+      "n": 0,
+      "cost": 1.1327,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 0,
+      "m": 9,
+      "in": 74432,
+      "out": 132713,
+      "cr": 2306715,
+      "cw": 154330,
+      "n": 0,
+      "cost": 2.3232,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 2,
+      "in": 49428,
+      "out": 121088,
+      "cr": 5954491,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.5006,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 11,
+      "in": 7369,
+      "out": 113434,
+      "cr": 5935752,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2025-12-31",
+    "rows": [
+     {
+      "t": 1,
+      "m": 5,
+      "in": 31230,
+      "out": 149865,
+      "cr": 6646522,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 11,
+      "in": 6846,
+      "out": 151192,
+      "cr": 6501580,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 13,
+      "in": 73108,
+      "out": 73499,
+      "cr": 7475474,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.3763,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-01",
+    "rows": [
+     {
+      "t": 0,
+      "m": 4,
+      "in": 84718,
+      "out": 112458,
+      "cr": 1515187,
+      "cw": 96557,
+      "n": 0,
+      "cost": 1.8384,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 2,
+      "in": 13733,
+      "out": 21171,
+      "cr": 6433631,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.5259,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 5,
+      "in": 67533,
+      "out": 146127,
+      "cr": 4827497,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 13,
+      "in": 37524,
+      "out": 19128,
+      "cr": 7866559,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.8396,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-02",
+    "rows": [
+     {
+      "t": 0,
+      "m": 4,
+      "in": 5029,
+      "out": 112442,
+      "cr": 5508002,
+      "cw": 347175,
+      "n": 0,
+      "cost": 3.104,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 0,
+      "in": 39606,
+      "out": 79041,
+      "cr": 3256527,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.5209,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 2,
+      "in": 51966,
+      "out": 84328,
+      "cr": 8301849,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.6076,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-03",
+    "rows": [
+     {
+      "t": 1,
+      "m": 0,
+      "in": 68249,
+      "out": 94948,
+      "cr": 7713334,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.6286,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-04",
+    "rows": []
+   },
+   {
+    "d": "2026-01-05",
+    "rows": [
+     {
+      "t": 1,
+      "m": 0,
+      "in": 47214,
+      "out": 134466,
+      "cr": 3090750,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.0572,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 5,
+      "in": 43485,
+      "out": 42912,
+      "cr": 2270825,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 11,
+      "in": 21468,
+      "out": 51819,
+      "cr": 7384610,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 13,
+      "in": 39054,
+      "out": 124108,
+      "cr": 4506640,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.2205,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-06",
+    "rows": [
+     {
+      "t": 0,
+      "m": 1,
+      "in": 74920,
+      "out": 140927,
+      "cr": 517880,
+      "cw": 129875,
+      "n": 0,
+      "cost": 1.9874,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 0,
+      "in": 5771,
+      "out": 141767,
+      "cr": 8932878,
+      "cw": 0,
+      "n": 0,
+      "cost": 3.2158,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 5,
+      "in": 52404,
+      "out": 65681,
+      "cr": 6670224,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 3,
+      "in": 6751,
+      "out": 49048,
+      "cr": 7346839,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.9733,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-07",
+    "rows": [
+     {
+      "t": 1,
+      "m": 0,
+      "in": 48808,
+      "out": 62275,
+      "cr": 3072193,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.3348,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-08",
+    "rows": [
+     {
+      "t": 1,
+      "m": 0,
+      "in": 8184,
+      "out": 37464,
+      "cr": 1197271,
+      "cw": 0,
+      "n": 0,
+      "cost": 0.6305,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-09",
+    "rows": [
+     {
+      "t": 0,
+      "m": 1,
+      "in": 59049,
+      "out": 66387,
+      "cr": 1894749,
+      "cw": 109539,
+      "n": 0,
+      "cost": 1.4348,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-10",
+    "rows": [
+     {
+      "t": 1,
+      "m": 0,
+      "in": 9881,
+      "out": 72509,
+      "cr": 2155796,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.176,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 2,
+      "in": 2474,
+      "out": 114433,
+      "cr": 4587877,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.0669,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 3,
+      "in": 62700,
+      "out": 144441,
+      "cr": 8687339,
+      "cw": 0,
+      "n": 0,
+      "cost": 3.3073,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-11",
+    "rows": []
+   },
+   {
+    "d": "2026-01-12",
+    "rows": [
+     {
+      "t": 1,
+      "m": 2,
+      "in": 69155,
+      "out": 24170,
+      "cr": 6243282,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.6287,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-13",
+    "rows": [
+     {
+      "t": 0,
+      "m": 1,
+      "in": 77963,
+      "out": 132333,
+      "cr": 7740122,
+      "cw": 53973,
+      "n": 0,
+      "cost": 3.1622,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 0,
+      "m": 4,
+      "in": 78660,
+      "out": 82799,
+      "cr": 8877553,
+      "cw": 359679,
+      "n": 0,
+      "cost": 3.66,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 3,
+      "in": 33425,
+      "out": 104586,
+      "cr": 8426205,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.798,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-14",
+    "rows": [
+     {
+      "t": 1,
+      "m": 2,
+      "in": 40756,
+      "out": 40230,
+      "cr": 3267578,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.1373,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-15",
+    "rows": [
+     {
+      "t": 1,
+      "m": 5,
+      "in": 33915,
+      "out": 150950,
+      "cr": 760902,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-16",
+    "rows": [
+     {
+      "t": 1,
+      "m": 2,
+      "in": 89543,
+      "out": 75390,
+      "cr": 4543281,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.8416,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-17",
+    "rows": [
+     {
+      "t": 0,
+      "m": 1,
+      "in": 56143,
+      "out": 37349,
+      "cr": 8771538,
+      "cw": 248981,
+      "n": 0,
+      "cost": 2.8625,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 0,
+      "in": 65648,
+      "out": 86736,
+      "cr": 7101279,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.4189,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 5,
+      "in": 11594,
+      "out": 29418,
+      "cr": 2066458,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 11,
+      "in": 43965,
+      "out": 115596,
+      "cr": 785782,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-18",
+    "rows": []
+   },
+   {
+    "d": "2026-01-19",
+    "rows": [
+     {
+      "t": 2,
+      "m": 13,
+      "in": 70321,
+      "out": 36495,
+      "cr": 2678745,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.0413,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-20",
+    "rows": [
+     {
+      "t": 0,
+      "m": 1,
+      "in": 10102,
+      "out": 70496,
+      "cr": 6827386,
+      "cw": 248624,
+      "n": 0,
+      "cost": 2.7122,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 0,
+      "m": 4,
+      "in": 31319,
+      "out": 113261,
+      "cr": 8416336,
+      "cw": 315470,
+      "n": 0,
+      "cost": 3.6672,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 5,
+      "in": 86840,
+      "out": 107586,
+      "cr": 3664098,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 11,
+      "in": 5919,
+      "out": 142451,
+      "cr": 8888164,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-21",
+    "rows": [
+     {
+      "t": 0,
+      "m": 9,
+      "in": 5014,
+      "out": 56565,
+      "cr": 3195593,
+      "cw": 224650,
+      "n": 0,
+      "cost": 1.7764,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 13,
+      "in": 38115,
+      "out": 45155,
+      "cr": 5170463,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.5619,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-22",
+    "rows": [
+     {
+      "t": 0,
+      "m": 4,
+      "in": 11741,
+      "out": 115903,
+      "cr": 3038844,
+      "cw": 154244,
+      "n": 0,
+      "cost": 2.1759,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 0,
+      "m": 9,
+      "in": 30167,
+      "out": 90673,
+      "cr": 8774212,
+      "cw": 288024,
+      "n": 0,
+      "cost": 3.442,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-23",
+    "rows": [
+     {
+      "t": 0,
+      "m": 1,
+      "in": 13143,
+      "out": 135032,
+      "cr": 8302437,
+      "cw": 141359,
+      "n": 0,
+      "cost": 3.3905,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 0,
+      "m": 9,
+      "in": 37107,
+      "out": 100956,
+      "cr": 6007302,
+      "cw": 20532,
+      "n": 0,
+      "cost": 2.3366,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 0,
+      "in": 61661,
+      "out": 145556,
+      "cr": 1508231,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.8805,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 2,
+      "in": 14909,
+      "out": 155514,
+      "cr": 975223,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.78,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-24",
+    "rows": [
+     {
+      "t": 0,
+      "m": 4,
+      "in": 30684,
+      "out": 109216,
+      "cr": 6451104,
+      "cw": 89697,
+      "n": 0,
+      "cost": 2.668,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 2,
+      "in": 80368,
+      "out": 94967,
+      "cr": 6231957,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.3568,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 5,
+      "in": 4655,
+      "out": 128888,
+      "cr": 4449385,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 11,
+      "in": 54940,
+      "out": 83784,
+      "cr": 4079819,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-25",
+    "rows": []
+   },
+   {
+    "d": "2026-01-26",
+    "rows": [
+     {
+      "t": 0,
+      "m": 9,
+      "in": 55348,
+      "out": 139999,
+      "cr": 865147,
+      "cw": 219383,
+      "n": 0,
+      "cost": 2.2322,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-27",
+    "rows": [
+     {
+      "t": 1,
+      "m": 0,
+      "in": 62847,
+      "out": 71731,
+      "cr": 3998631,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.6427,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 2,
+      "in": 3812,
+      "out": 158204,
+      "cr": 8545600,
+      "cw": 0,
+      "n": 0,
+      "cost": 3.2988,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 5,
+      "in": 22122,
+      "out": 44643,
+      "cr": 2238406,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 13,
+      "in": 72322,
+      "out": 149146,
+      "cr": 6647817,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.9657,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-28",
+    "rows": [
+     {
+      "t": 1,
+      "m": 2,
+      "in": 4562,
+      "out": 119629,
+      "cr": 1512364,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.5079,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 5,
+      "in": 28721,
+      "out": 78610,
+      "cr": 5377893,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 3,
+      "in": 47163,
+      "out": 82372,
+      "cr": 3370150,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.5921,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-29",
+    "rows": [
+     {
+      "t": 0,
+      "m": 9,
+      "in": 67077,
+      "out": 8296,
+      "cr": 8266239,
+      "cw": 250750,
+      "n": 0,
+      "cost": 2.4972,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 0,
+      "in": 30478,
+      "out": 126388,
+      "cr": 3175670,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.96,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-30",
+    "rows": [
+     {
+      "t": 1,
+      "m": 11,
+      "in": 88822,
+      "out": 96985,
+      "cr": 417748,
+      "cw": 0,
+      "n": 0,
+      "cost": null,
+      "cur": null,
+      "est": 0.0
+     }
+    ]
+   },
+   {
+    "d": "2026-01-31",
+    "rows": [
+     {
+      "t": 0,
+      "m": 4,
+      "in": 76644,
+      "out": 91663,
+      "cr": 8206830,
+      "cw": 190856,
+      "n": 0,
+      "cost": 3.1884,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 1,
+      "m": 0,
+      "in": 45889,
+      "out": 98442,
+      "cr": 1678920,
+      "cw": 0,
+      "n": 0,
+      "cost": 1.412,
+      "cur": "USD",
+      "est": 0.0
+     },
+     {
+      "t": 2,
+      "m": 13,
+      "in": 25791,
+      "out": 40492,
+      "cr": 7841956,
+      "cw": 0,
+      "n": 0,
+      "cost": 2.0249,
+      "cur": "USD",
+      "est": 0.0
+     }
+    ]
+   }
+  ],
+  "today": {
+   "d": "2026-01-31",
+   "hours": [
+    {
+     "h": 9,
+     "t": 2,
+     "tok": 1581647,
+     "cost": 0.405,
+     "cur": "USD"
+    },
+    {
+     "h": 10,
+     "t": 0,
+     "tok": 1713198,
+     "cost": 0.6377,
+     "cur": "USD"
+    },
+    {
+     "h": 10,
+     "t": 1,
+     "tok": 364650,
+     "cost": 0.2824,
+     "cur": "USD"
+    },
+    {
+     "h": 14,
+     "t": 0,
+     "tok": 4282996,
+     "cost": 1.5942,
+     "cur": "USD"
+    },
+    {
+     "h": 14,
+     "t": 1,
+     "tok": 911625,
+     "cost": 0.706,
+     "cur": "USD"
+    },
+    {
+     "h": 14,
+     "t": 2,
+     "tok": 3954119,
+     "cost": 1.0125,
+     "cur": "USD"
+    },
+    {
+     "h": 16,
+     "t": 2,
+     "tok": 2372471,
+     "cost": 0.6075,
+     "cur": "USD"
+    },
+    {
+     "h": 17,
+     "t": 0,
+     "tok": 2569797,
+     "cost": 0.9565,
+     "cur": "USD"
+    },
+    {
+     "h": 17,
+     "t": 1,
+     "tok": 546975,
+     "cost": 0.4236,
+     "cur": "USD"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "plugin": "antigravity",
+    "ok": true,
+    "lastRun": "2026-01-31T17:59:00+00:00",
+    "records": 1600
+   },
+   {
+    "plugin": "claude-code",
+    "ok": true,
+    "lastRun": "2026-01-31T17:59:00+00:00",
+    "records": 3000
+   },
+   {
+    "plugin": "codex",
+    "ok": true,
+    "lastRun": "2026-01-31T17:59:00+00:00",
+    "records": 4300
+   },
+   {
+    "plugin": "herdr-history",
+    "ok": true,
+    "lastRun": "2026-01-31T17:59:00+00:00",
+    "records": 4400
+   },
+   {
+    "plugin": "herdr-usage",
+    "ok": true,
+    "lastRun": "2026-01-31T17:59:00+00:00",
+    "records": 3500
+   },
+   {
+    "plugin": "orca",
+    "ok": true,
+    "lastRun": "2026-01-31T17:59:00+00:00",
+    "records": 0
+   }
+  ]
+ }
+}
