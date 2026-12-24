@@ -16,7 +16,7 @@ from unittest import mock
 from tests import env
 from tests.helpers import home, new_engine
 from tests.mock_webdav import MockDav
-from weiming_bridge import payload, protocol, service, transport
+from weiming_bridge import config, payload, protocol, service, transport
 
 TOOLS = env.TOOLS
 ENTRY = os.path.join(TOOLS, "quota_bridge.py")
@@ -344,6 +344,12 @@ class Commands(unittest.TestCase):
             server = transport.serve_lan(0, "135790", host="127.0.0.1")
         server.server_close()
 
+    def test_lan_ips_gives_up_on_a_slow_host_name(self):
+        with mock.patch.object(socket, "getaddrinfo", side_effect=lambda *a, **k: time.sleep(5) or []):
+            began = time.time()
+            config.lan_ips()
+        self.assertLess(time.time() - began, 3)
+
     def test_outside_command_carries_settings(self):
         cmd = service._outside_command(Path("h&m"), "run", {"WEIMING_BRIDGE_CONFIG": "a b.json", "PATH": "x", "WEIMING_X": 'a"b'})
         self.assertIn('set "WEIMING_BRIDGE_CONFIG=a b.json"&& ', cmd)
@@ -508,7 +514,6 @@ class Commands(unittest.TestCase):
         self.assertEqual(self.cli("pair")["lan"]["qr"], info["lan"]["qr"])  # 第二次不换密钥
 
     def test_lan_qr_format_is_v1_plus_optional_k(self):
-        from weiming_bridge import config
         old = config.private_ips
         config.private_ips = lambda: ["192.168.1.9"]
         self.addCleanup(setattr, config, "private_ips", old)
