@@ -16,7 +16,7 @@ from unittest import mock
 from tests import env
 from tests.helpers import home, new_engine
 from tests.mock_webdav import MockDav
-from weiming_bridge import payload, protocol, service
+from weiming_bridge import payload, protocol, service, transport
 
 TOOLS = env.TOOLS
 ENTRY = os.path.join(TOOLS, "quota_bridge.py")
@@ -338,6 +338,31 @@ class Commands(unittest.TestCase):
         rewoken = self.cli("watchdog")  # 不在跑：拉起
         self.assertTrue(rewoken["started"], rewoken)
         self.assertTrue(self.cli("stop")["stopped"])
+
+    def test_lan_server_does_not_look_up_the_host_name(self):
+        with mock.patch.object(socket, "getfqdn", side_effect=AssertionError("不该反查主机名")):
+            server = transport.serve_lan(0, "135790", host="127.0.0.1")
+        server.server_close()
+
+    def test_outside_command_carries_settings(self):
+        cmd = service._outside_command(Path("h&m"), "run", {"WEIMING_BRIDGE_CONFIG": "a b.json", "PATH": "x", "WEIMING_X": 'a"b'})
+        self.assertIn('set "WEIMING_BRIDGE_CONFIG=a b.json"&& ', cmd)
+        self.assertIn('set "WEIMING_HOME=h&m"&& ', cmd)
+        self.assertNotIn("PATH=", cmd)
+        self.assertNotIn("WEIMING_X", cmd)  # 带引号的值会打乱整条命令，不传
+        self.assertTrue(cmd.endswith('&& run"'))
+
+    @unittest.skipUnless(sys.platform == "win32", "只有 Windows 有作业对象")
+    def test_start_outside_the_job_uses_the_same_config(self):
+        home = Path(os.environ["WEIMING_HOME"])
+        with mock.patch.dict(os.environ, {"WEIMING_DAV_BASE": self.dav.base}):
+            result = service._spawn_outside_job(home, Path(ENTRY), ["--port", str(self.port), "--interval", "10"],
+                                                Path(sys.executable))
+        self.assertTrue(result and result["ok"], result)
+        deadline = time.time() + 30
+        while "/dav/w/q.bin" not in self.dav.files and time.time() < deadline:
+            time.sleep(0.3)
+        self.assertIn("/dav/w/q.bin", self.dav.files)
 
     def test_upgrade_replaces_an_older_bridge_only(self):
         """Orca、Paseo 各带一份额度桥：新的一份 start --upgrade 会接管旧的，旧的不会反过来抢。"""

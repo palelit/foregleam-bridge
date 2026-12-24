@@ -2,7 +2,9 @@
 limited 不是 None 时模拟限流：所有请求回 429，limited 非空就作为 Retry-After 头。"""
 import base64
 import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
+
+from weiming_bridge.transport import LanServer
 
 
 class MockDav:
@@ -66,7 +68,7 @@ class MockDav:
                     else:
                         self._reply(404)
 
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.server = LanServer(("127.0.0.1", 0), Handler)
         self.port = self.server.server_address[1]
         self.base = f"http://127.0.0.1:{self.port}/dav/"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()

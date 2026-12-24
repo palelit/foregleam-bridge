@@ -37,7 +37,7 @@ def source_files() -> list[tuple[Path, str]]:
     files = [(TOOLS / "quota_bridge.py", "quota_bridge.py"), (TOOLS / "PROTOCOL.md", "PROTOCOL.md"),
              (TOOLS / "LICENSE", "LICENSE")]
     root = TOOLS / "weiming_bridge"
-    for path in sorted(root.rglob("*")):
+    for path in sorted(root.rglob("*"), key=lambda p: p.relative_to(root).as_posix()):
         if path.is_dir() or SKIP_DIRS & set(path.relative_to(root).parts) or path.suffix in SKIP_SUFFIX:
             continue
         files.append((path, "weiming_bridge/" + path.relative_to(root).as_posix()))
