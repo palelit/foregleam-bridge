@@ -28,7 +28,7 @@ Then pick the tool you already use. Each plugin contains the same bridge, and on
 
 ## Where your data goes
 
-- **Only to you.** The summary goes to your own WebDAV drive (Koofr, Jianguoyun or any other), or straight to your phone on the same Wi-Fi. There is no Foregleam server.
+- **Only to you.** The summary goes to your own WebDAV drive (Koofr, Jianguoyun or any other), or straight to your phone on the same Wi-Fi. It never goes through Foregleam’s servers.
 - **Encrypted.** It is encrypted with AES-256-GCM before upload. The key is only in the pairing QR code and in `~/.weiming-bridge.json` on this computer. That file also holds your drive's app password, so keep it private.
 - **What is sent:** quota percentages, reset times, plan names, token counts and estimated cost by day (today also by hour), model names, and the short names you give your accounts. Prompts, conversations, file paths, account IDs and email addresses are never sent. [PROTOCOL.md](PROTOCOL.md) lists every field.
 - **No analytics or telemetry.**
